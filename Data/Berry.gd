@@ -1,4 +1,4 @@
-class_name Berry extends Node
+class_name Berry extends Resource
 ## Data container for berries.
 ## 
 ## Berries are small fruits that can provide HP and status condition restoration, stat enhancement, and even damage negation when eaten by Pokémon.
@@ -70,3 +70,8 @@ func set_data(id: int = 0, _name: String = "", growth_time: int = 0, max_harvest
 ## Get the berry data after requesting it.
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.BERRY.
+func get_query() -> int:
+	return Data.BERRY

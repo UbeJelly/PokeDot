@@ -1,4 +1,7 @@
-class_name LocationArea extends Node
+class_name LocationArea extends Resource
+## Data container for location area.
+## 
+## Location areas are sections of areas, such as floors in a building or cave. Each area has its own set of possible Pokémon encounters.
 
 
 @export var data: Dictionary = {
@@ -81,3 +84,8 @@ func set_data(id: int = 0, _name: String = "", game_index: int = 0, encounter_me
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.LOCATION_AREA.
+func get_query() -> int:
+	return Data.LOCATION_AREA

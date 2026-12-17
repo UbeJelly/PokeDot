@@ -1,4 +1,7 @@
-class_name PokeAthlonStat extends Node
+class_name PokeAthlonStat extends Resource
+## Data container for Pokéathlon stat.
+## 
+## Pokeathlon Stats are different attributes of a Pokémon’s performance in Pokéathlons. In Pokéathlons, competitions happen on different courses; one for each of the different Pokéathlon stats.
 
 
 @export var data: Dictionary = {
@@ -48,3 +51,8 @@ func set_data(id: int = 0, _name: String = "", affecting_natures: Dictionary = {
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.POKEATHLON_STAT.
+func get_query() -> int:
+	return Data.POKEATHLON_STAT

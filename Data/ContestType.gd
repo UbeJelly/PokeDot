@@ -1,4 +1,7 @@
-class_name ContestType extends Node
+class_name ContestType extends Resource
+## Data container for contest type.
+## 
+## Contest types are categories judges used to weigh a Pokémon’s condition in Pokémon contests.
 
 
 @export var data: Dictionary = {
@@ -39,3 +42,8 @@ func set_data(id: int = 0, _name: String = "", berry_flavor: Dictionary = {}, na
 ## Get the contest type data after requesting it.
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.CONTEST_TYPE.
+func get_query() -> int:
+	return Data.CONTEST_TYPE

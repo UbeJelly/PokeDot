@@ -1,4 +1,7 @@
-class_name Region extends Node
+class_name Region extends Resource
+## Data container for region.
+## 
+## A region is an organized area of the Pokémon world. Most often, the main difference between regions is the species of Pokémon that can be encountered within them.
 
 
 @export var data: Dictionary = {
@@ -53,3 +56,8 @@ func set_data(id: int = 0, _name: String = "", locations: Array = [], main_gener
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.REGION.
+func get_query() -> int:
+	return Data.REGION

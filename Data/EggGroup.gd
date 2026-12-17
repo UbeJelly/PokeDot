@@ -1,4 +1,7 @@
-class_name EggGroup extends Node
+class_name EggGroup extends Resource
+## Data container for egg group.
+## 
+## Egg Groups are categories which determine which Pokémon are able to interbreed. Pokémon may belong to either one or two Egg Groups.
 
 
 @export var data: Dictionary = {
@@ -39,3 +42,8 @@ func set_data(id: int = 0, _name: String = "", names: Array = [], pokemon_specie
 ## Get the egg group data after requesting it.
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.EGG_GROUP.
+func get_query() -> int:
+	return Data.EGG_GROUP

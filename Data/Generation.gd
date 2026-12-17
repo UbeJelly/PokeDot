@@ -1,4 +1,7 @@
-class_name Generation extends Node
+class_name Generation extends Resource
+## Data container for generation.
+## 
+## A generation is a grouping of the Pokémon games that separates them based on the Pokémon they include. In each generation, a new set of Pokémon, Moves, Abilities and Types that did not exist in the previous generation are released.
 
 
 @export var data: Dictionary = {
@@ -61,3 +64,8 @@ func set_data(id: int = 0, _name: String = "", abilities: Array = [], main_regio
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.GENERATION.
+func get_query() -> int:
+	return Data.GENERATION

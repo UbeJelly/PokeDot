@@ -1,4 +1,7 @@
-class_name PokemonColor extends Node
+class_name PokemonColor extends Resource
+## Data container for Pokémon color.
+## 
+## Colors used for sorting Pokémon in a Pokédex. The color listed in the Pokédex is usually the color most apparent or covering each Pokémon’s body. No orange category exists; Pokémon that are primarily orange are listed as red or brown.
 
 
 @export var data: Dictionary = {
@@ -34,3 +37,8 @@ func set_data(id: int = 0, _name: String = "", names: Array = [], pokemon_specie
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.POKEMON_COLOR.
+func get_query() -> int:
+	return Data.POKEMON_COLOR

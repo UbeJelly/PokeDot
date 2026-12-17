@@ -1,4 +1,7 @@
-class_name Stat extends Node
+class_name Stat extends Resource
+## Data container for stat.
+## 
+## Stats determine certain aspects of battles. Each Pokémon has a value for each stat which grows as they gain levels and can be altered momentarily by effects in battles.
 
 
 @export var data: Dictionary = {
@@ -78,3 +81,8 @@ func set_data(id: int = 0, _name: String = "", game_index: int = 0, is_battle_on
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.STAT.
+func get_query() -> int:
+	return Data.STAT

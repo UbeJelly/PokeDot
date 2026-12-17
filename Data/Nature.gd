@@ -1,4 +1,7 @@
-class_name Nature extends Node
+class_name Nature extends Resource
+## Data container for nature.
+## 
+## Natures influence how a Pokémon’s stats grow.
 
 
 @export var data: Dictionary = {
@@ -68,3 +71,8 @@ func set_data(id: int = 0, _name: String = "", decreased_stat = null, increased_
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.NATURE.
+func get_query() -> int:
+	return Data.NATURE

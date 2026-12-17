@@ -1,4 +1,7 @@
-class_name VersionGroup extends Node
+class_name VersionGroup extends Resource
+## Data container for version group.
+## 
+## Version groups categorize highly similar versions of the games.
 
 
 @export var data: Dictionary = {
@@ -52,3 +55,8 @@ func set_data(id: int = 0, _name: String = "", order: int = 0, generation: Dicti
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.VERSION_GROUP.
+func get_query() -> int:
+	return Data.VERSION_GROUP

@@ -1,4 +1,7 @@
-class_name PokemonSpecies extends Node
+class_name PokemonSpecies extends Resource
+## Data container for Pokémon species.
+## 
+## A Pokémon Species forms the basis for at least one Pokémon. Attributes of a Pokémon species are shared across all varieties of Pokémon within the species. A good example is Wormadam; Wormadam is the species which can be found in three different varieties, Wormadam-Trash, Wormadam-Sandy and Wormadam-Plant.
 
 
 @export var data: Dictionary = {
@@ -139,3 +142,8 @@ func set_data(id: int = 0, _name: String = "", order: int = 0, gender_rate: int 
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.POKEMON_SPECIES.
+func get_query() -> int:
+	return Data.POKEMON_SPECIES

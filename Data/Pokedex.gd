@@ -1,4 +1,7 @@
-class_name Pokedex extends Node
+class_name Pokedex extends Resource
+## Data container for Pokédex.
+## 
+## A Pokédex is a handheld electronic encyclopedia device; one which is capable of recording and retaining information of the various Pokémon in a given region with the exception of the national dex and some smaller dexes related to portions of a region.
 
 
 @export var data: Dictionary = {
@@ -61,3 +64,8 @@ func set_data(id: int = 0, _name: String = "", is_main_series: bool = true, desc
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.POKEDEX.
+func get_query() -> int:
+	return Data.POKEDEX

@@ -1,4 +1,4 @@
-class_name BerryFlavor extends Node
+class_name BerryFlavor extends Resource
 ## Data container for berry flavor.
 ## 
 ## Flavors determine whether a Pokemon will benefit or suffer from eating a berry based on their [Nature].
@@ -51,3 +51,8 @@ func set_data(id: int = 0, _name: String = "", berries: Array = [], contest_type
 ## Get the berry flavor data after requesting it.
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.BERRY_FLAVOR.
+func get_query() -> int:
+	return Data.BERRY_FLAVOR

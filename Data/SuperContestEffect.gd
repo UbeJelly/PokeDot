@@ -1,4 +1,7 @@
-class_name SuperContestEffect extends Node
+class_name SuperContestEffect extends Resource
+## Data container for super contest effect.
+## 
+## Super contest effects refer to the effects of moves when used in super contests.
 
 
 @export var data: Dictionary = {
@@ -34,3 +37,8 @@ func set_data(id: int = 0, appeal: int = 0, flavor_text_entries: Array = [], mov
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.SUPER_CONTEST_EFFECT.
+func get_query() -> int:
+	return Data.SUPER_CONTEST_EFFECT

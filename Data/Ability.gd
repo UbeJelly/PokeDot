@@ -1,4 +1,4 @@
-class_name Ability extends Node
+class_name Ability extends Resource
 ## Data container for Pokemon's abilities.
 ## 
 ## Abilities provide passive effects for Pokemon in battle or in the overworld.
@@ -101,3 +101,8 @@ func set_data(id: int = 0, _name: String = "", is_main_series: bool = true, gene
 ## Get the ability data after requesting it.
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.ABILITY.
+func get_query() -> int:
+	return Data.ABILITY

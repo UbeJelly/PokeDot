@@ -1,4 +1,7 @@
-class_name ItemAttribute extends Node
+class_name ItemAttribute extends Resource
+## Data container for item attribute.
+## 
+## Item attributes define particular aspects of items, e.g.“usable in battle” or “consumable”.
 
 
 @export var data: Dictionary = {
@@ -43,3 +46,8 @@ func set_data(descriptions: Array = [], id: int = 0, items: Array = [], _name: S
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.ITEM_ATTRIBUTE.
+func get_query() -> int:
+	return Data.ITEM_ATTRIBUTE

@@ -1,4 +1,7 @@
-class_name Type extends Node
+class_name Type extends Resource
+## Data container for type.
+## 
+## Types are properties for Pokémon and their moves. Each type has three properties: which types of Pokémon it is super effective against, which types of Pokémon it is not very effective against, and which types of Pokémon it is completely ineffective against.
 
 
 @export var data: Dictionary = {
@@ -150,3 +153,8 @@ func set_data(id: int = 0, _name: String = "", damage_relations: Dictionary = {}
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.TYPE.
+func get_query() -> int:
+	return Data.TYPE

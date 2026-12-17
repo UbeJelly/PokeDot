@@ -1,4 +1,7 @@
-class_name Machine extends Node
+class_name Machine extends Resource
+## Data container for machine.
+## 
+## Machines are the representation of items that teach moves to Pokémon. They vary from version to version, so it is not certain that one specific TM or HM corresponds to a single Machine.
 
 
 @export var data: Dictionary = {
@@ -29,3 +32,8 @@ func set_data(id: int = 0, item: Dictionary = {}, move: Dictionary = {}, version
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.MACHINE.
+func get_query() -> int:
+	return Data.MACHINE

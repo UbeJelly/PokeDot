@@ -1,4 +1,7 @@
-class_name Item extends Node
+class_name Item extends Resource
+## Data container for item.
+## 
+## An item is an object in the games which the player can pick up, keep in their bag, and use in some manner. They have various uses, including healing, powering up, helping catch Pokémon, or to access a new area.
 
 
 @export var data: Dictionary = {
@@ -95,3 +98,8 @@ func set_data(attributes: Array = [], category: Dictionary = {}, effect_entries:
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.ITEM.
+func get_query() -> int:
+	return Data.ITEM

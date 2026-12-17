@@ -1,4 +1,7 @@
-class_name ContestEffect extends Node
+class_name ContestEffect extends Resource
+## Data container for contest effect.
+## 
+## Contest effects refer to the effects of moves when used in contests.
 
 
 @export var data: Dictionary = {
@@ -45,3 +48,8 @@ func set_data(id: int = 0, appeal: int = 0, jam: int = 0, effect_entries: Array 
 ## Get the contest effect data after requesting it.
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.CONTEST_EFFECT.
+func get_query() -> int:
+	return Data.CONTEST_EFFECT

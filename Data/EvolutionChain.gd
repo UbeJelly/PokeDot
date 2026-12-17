@@ -1,4 +1,7 @@
-class_name EvolutionChain extends Node
+class_name EvolutionChain extends Resource
+## Data container for evolution chain.
+## 
+## Evolution chains are essentially family trees. They start with the lowest stage within a family and detail evolution conditions for each as well as Pokémon they can evolve into up through the hierarchy.
 
 
 @export var data: Dictionary = {
@@ -60,3 +63,8 @@ func set_data(id: int = 0, baby_trigger_item = null, chain: Dictionary = {}) -> 
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.EVOLUTION_CHAIN.
+func get_query() -> int:
+	return Data.EVOLUTION_CHAIN

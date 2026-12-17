@@ -1,4 +1,7 @@
-class_name EncounterCondition extends Node
+class_name EncounterCondition extends Resource
+## Data container for encounter condition.
+## 
+## Conditions which affect what pokemon might appear in the wild, e.g., day or night.
 
 
 @export var data: Dictionary = {
@@ -43,3 +46,8 @@ func set_data(id: int = 0, _name: String = "", values: Array = [], names: Array 
 ## Get the encounter condition data after requesting it.
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.ENCOUNTER_CONDITION.
+func get_query() -> int:
+	return Data.ENCOUNTER_CONDITION

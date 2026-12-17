@@ -1,4 +1,7 @@
-class_name Characteristic extends Node
+class_name Characteristic extends Resource
+## Data container for characteristic.
+## 
+## Characteristics indicate which stat contains a Pokémon’s highest IV. A Pokémon’s Characteristic is determined by the remainder of its highest IV divided by 5 (gene_modulo).
 
 
 @export var data: Dictionary = {
@@ -48,3 +51,8 @@ func set_data(id: int = 0, gene_modulo: int = 0, possible_values: Array = [], hi
 ## Get the characteristic data after requesting it.
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.CHARACTERISTIC.
+func get_query() -> int:
+	return Data.CHARACTERISTIC

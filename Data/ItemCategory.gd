@@ -1,4 +1,7 @@
-class_name ItemCategory extends Node
+class_name ItemCategory extends Resource
+## Data container for item category.
+## 
+## Item categories determine where items will be placed in the players bag.
 
 
 @export var data: Dictionary = {
@@ -38,3 +41,8 @@ func set_data(id: int = 0, _name: String = "", items: Array = [], names: Array =
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.ITEM_CATEGORY.
+func get_query() -> int:
+	return Data.ITEM_CATEGORY

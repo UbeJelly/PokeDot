@@ -1,4 +1,7 @@
-class_name PokemonHabitat extends Node
+class_name PokemonHabitat extends Resource
+## Data container for Pokémon habitat.
+## 
+## Habitats are generally different terrain Pokémon can be found in but can also be areas designated for rare or legendary Pokémon.
 
 
 @export var data: Dictionary = {
@@ -34,3 +37,8 @@ func set_data(id: int = 0, _name: String = "", names: Array = [], pokemon_specie
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.POKEMON_HABITAT.
+func get_query() -> int:
+	return Data.POKEMON_HABITAT

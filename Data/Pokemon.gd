@@ -1,4 +1,7 @@
-class_name Pokemon extends Node
+class_name Pokemon extends Resource
+## Data container for Pokémon.
+## 
+## Pokémon are the creatures that inhabit the world of the Pokémon games. They can be caught using Pokéballs and trained by battling with other Pokémon. Each Pokémon belongs to a specific species but may take on a variant which makes it differ from other Pokémon of the same species, such as base stats, available abilities and typings.
 
 
 @export var data: Dictionary = {
@@ -340,3 +343,8 @@ func set_data(id: int = 0, _name: String = "", base_experience: int = 0, height:
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.POKEMON.
+func get_query() -> int:
+	return Data.POKEMON

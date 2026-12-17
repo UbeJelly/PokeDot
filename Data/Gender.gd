@@ -1,4 +1,7 @@
-class_name Gender extends Node
+class_name Gender extends Resource
+## Data container for gender.
+## 
+## Genders were introduced in Generation II for the purposes of breeding Pokémon but can also result in visual differences or even different evolutionary lines.
 
 
 @export var data: Dictionary = {
@@ -33,3 +36,8 @@ func set_data(id: int = 0, _name: String = "", pokemon_species_details: Array = 
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.GENDER.
+func get_query() -> int:
+	return Data.GENDER

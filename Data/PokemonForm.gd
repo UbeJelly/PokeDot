@@ -1,4 +1,7 @@
-class_name PokemonForm extends Node
+class_name PokemonForm extends Resource
+## Data container for Pokémon form.
+## 
+## Some Pokémon may appear in one of multiple, visually different forms. These differences are purely cosmetic. For variations within a Pokémon species, which do differ in more than just visuals, the ‘Pokémon’ entity is used to represent such a variety.
 
 
 @export var data: Dictionary = {
@@ -60,3 +63,8 @@ func set_data(id: int = 0, _name: String = "", order: int = 0, form_order: int =
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.POKEMON_FORM.
+func get_query() -> int:
+	return Data.POKEMON_FORM

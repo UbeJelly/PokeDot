@@ -1,4 +1,7 @@
-class_name Move extends Node
+class_name Move extends Resource
+## Data container for move.
+## 
+## Moves are the skills of Pokémon in battle. In battle, a Pokémon uses one move each turn. Some moves (including those learned by Hidden Machine) can be used outside of battle as well, usually for the purpose of removing obstacles or exploring new areas.
 
 
 @export var data: Dictionary = {
@@ -153,3 +156,8 @@ func set_data(id: int = 0, _name: String = "", accuracy: int = 0, effect_chance 
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.MOVE.
+func get_query() -> int:
+	return Data.MOVE

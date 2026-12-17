@@ -1,4 +1,7 @@
-class_name PokemonShape extends Node
+class_name PokemonShape extends Resource
+## Data container for Pokémon shape.
+## 
+## Shapes used for sorting Pokémon in a Pokédex.
 
 
 @export var data: Dictionary = {
@@ -44,3 +47,8 @@ func set_data(id: int = 0, _name: String = "", awesome_names: Array = [], names:
 
 func get_data() -> Dictionary:
 	return data
+
+
+## Returns the query Data enum i.e. Data.POKEMON_SHAPE.
+func get_query() -> int:
+	return Data.POKEMON_SHAPE

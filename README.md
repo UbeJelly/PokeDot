@@ -10,6 +10,7 @@
 | [Setup](#setup)                   | A guide on setting up the wrapper to a project.                   |
 | [Usage](#usage)                   | Shows the gist of how it works and its examples to use.           |
 | [Examples](#examples)             | Some examples on how to use it.                                   |
+| [Auto Caching](#auto-caching)		| Details about auto caching.										|
 | [Structure](#structure)           | The structure of the entire project.                              |
 | [Methods](#methods)               | The functions available from `PokeDotClient` main scene.          |
 | [Main function](#main-function)   | The methods that abstract their purpose, e.g. `PokeDotClient()`.  |
@@ -18,7 +19,7 @@
 
 ## Setup
 1. Make a new Godot 4 project.
-2. Copy the `Data` folder, `PokeDotClient.gd`, and `PokeDotClient.tscn` into the new project directory.
+2. Copy the `Data` folder, `Data.gd`, `PokeDotClient.gd`, and `PokeDotClient.tscn` into the new project directory.
 3. Instance `PokeDotClient` and add it as a child of your main scene.
 
 ## Usage
@@ -214,6 +215,56 @@ Pikachu's info:
 	],
 ...
 ```
+
+## Auto Caching
+This project supports auto-caching by default.
+
+It works by checking the cache directory if it has the current query endpoint cached, and if not, it proceeds on saving it as a Resource file.
+
+Therefore, after a request the successfully cached datas can be locally load instantly, instead of getting data externally via HTTPRequest.
+
+Output example from auto caching a data:
+```
+Request endpoint: https://pokeapi.co/api/v2/ability/11/
+
+Loading cache as data Resource...
+
+❌ ERROR: File at C:/Users/UbeJelly/AppData/Roaming/PokeDotClient/cache/https%3A%2F%2Fpokeapi.co%2Fapi%2Fv2%2Fability%2F11%2F.res doesn't exist.
+
+Proceeding to HTTPRequest instead...
+
+✓ get_ability() run successfully.
+✓ HTTP request result code: RESULT_SUCCESS
+✓ HTTP request response code: RESPONSE_OK
+
+{
+	"effect_changes": [],
+	"effect_entries": [
+		{
+			"effect": "Lorsqu'une capacité de type Eau touche ce Pokémon, elle lui soigne 1/4 de ses PV max, annulant tous les autres effets.\n\nLes capacités Eau ignorent le Clonage de ce Pokémon.",
+			"language": {
+				"name": "fr",
+				"url": "https://pokeapi.co/api/v2/language/5/"
+			},
+			"short_effect": "Absorbe les capacités Eau, soignant 1/4 des PV max."
+		},
+...
+```
+
+Output example of loading a saved cache:
+```
+Request endpoint: https://pokeapi.co/api/v2/ability/9/
+
+Loading cache as data Resource...
+
+✓ Successfully loaded cache as data Resource from C:/Users/UbeJelly/AppData/Roaming/PokeDotClient/cache/https%3A%2F%2Fpokeapi.co%2Fapi%2Fv2%2Fability%2F9%2F.res.
+
+Saving data Resource as cache...
+
+✓ Successfully saved data Resource as cache at C:/Users/UbeJelly/AppData/Roaming/PokeDotClient/cache/https%3A%2F%2Fpokeapi.co%2Fapi%2Fv2%2Fability%2F9%2F.res.
+```
+
+This means that after this cache been loaded, you can get its data from the `Ability` `Resource` via `ability.get_data()`.
 
 For a quick test you can also check out [PokeDotTest](https://github.com/UbeJelly/PokeDotTest).
 
