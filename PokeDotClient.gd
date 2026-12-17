@@ -82,6 +82,10 @@ var previous_endpoint := "" ## The previously requested endpoint.
 #endregion
 
 
+func _ready() -> void:
+	_init_directory(cache_path)
+
+
 ## Main client that starts [param HTTPRequest] for any data. Returns a request error.
 ## [param main_url] is the main URL. Currently uses PokeAPI v2.
 ## [param endpoint] is the API endpoint to request data from.

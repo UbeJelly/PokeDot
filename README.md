@@ -58,6 +58,7 @@ func _ready() -> void:
 > By default, every requests prints the following properties to the terminal, but by turning them off we'll only print specifically when we need to.
 
 #### Requesting multiple data
+If the data is not cached yet, and must be HTTP requested:
 ```gdscript
 extends Node
 
@@ -73,6 +74,18 @@ func _ready() -> void:
 So what happens here is that after instance and adding `PokeDotClient` as a child, we used its `get_ability` and `get_pokemon` methods.
 
 As you can see, we `await` the `request_completed` signal because the first method here, `get_ability`, request is still running. It basically tells here to wait for `get_ability` to complete first before starting `get_pokemon` request.
+
+But if the data is already cached locally, we need to skip `await` as there's no HTTPRequest to be completed:
+```gdscript
+extends Node
+
+var pokeapi = preload("res://PokeDotClient.tscn").instantiate()
+
+func _ready() -> void:
+  add_child(pokeapi)
+  pokeapi.get_ability(1)
+  pokeapi.get_pokemon("ditto")
+```
 
 ---
 
@@ -90,12 +103,10 @@ func _ready() -> void:
 	add_child(pokeapi)
 	
 	pokeapi.get_ability(1)
-	await pokeapi.request_completed
 	var ability: Dictionary = pokeapi.ability.data
 	print("\n"+JSON.stringify(ability, "\t")+"\n")
 	
 	pokeapi.get_pokemon("ditto")
-	await pokeapi.request_completed
 	var pokemon: Dictionary = pokeapi.pokemon.get_data()
 	print("\n"+JSON.stringify(pokemon, "\t")+"\n")
 ```
@@ -108,7 +119,14 @@ Here we assigned the received data to variables `ability` and `pokemon` after th
 ```JSON
 Request endpoint: https://pokeapi.co/api/v2/ability/1/
 
-✓ get_ability() run successfully.
+Loading cache as data Resource...
+
+✓ Successfully loaded cache as data Resource from C:/Users/UbeJelly/AppData/Roaming/Godot/app_userdata/PokeDotTest/cache/https%3A%2F%2Fpokeapi.co%2Fapi%2Fv2%2Fability%2F1%2F.res.
+
+Saving data Resource as cache...
+
+✓ Successfully saved data Resource as cache at C:/Users/UbeJelly/AppData/Roaming/Godot/app_userdata/PokeDotTest/cache/https%3A%2F%2Fpokeapi.co%2Fapi%2Fv2%2Fability%2F1%2F.res.
+
 
 {
 	"effect_changes": [
@@ -119,21 +137,8 @@ Request endpoint: https://pokeapi.co/api/v2/ability/1/
 					"language": {
 						"name": "fr",
 						"url": "https://pokeapi.co/api/v2/language/5/"
-...
-
-Request endpoint: https://pokeapi.co/api/v2/pokemon/ditto/
-
-✓ get_pokemon() run successfully.
-
-{
-	"abilities": [
-		{
-			"ability": {
-				"name": "limber",
-				"url": "https://pokeapi.co/api/v2/ability/7/"
-			},
-			"is_hidden": false,
-			"slot": 1.0
+					}
+				},
 ...
 ```
 
@@ -153,24 +158,20 @@ func _ready() -> void:
 	add_child(pokeapi)
 
 	pokeapi.get_pokemon("pikachu")
-	await pokeapi.request_completed
 
 	var pikachu: Pokemon = Pokemon.new()
-	pikachu.name = "Pikachu"
-	add_child(pikachu, true)
-
 	var pokedex: Dictionary = pokeapi.pokemon.get_data()
 	pikachu.data = pokedex
 
 	print("\nPikachu's info:\n"+JSON.stringify(pikachu.data, "\t")+"\n")
 ```
 
-Here we used `get_pokemon("pikachu")` to get their data, then we made a new `Pokemon` set to a `pikachu` variable. After setting its name, we used `add_child(pikachu, true)` where its 2nd parameter is set to `true` so its name is Pikachu in the *SceneTree*.
+Here we used `get_pokemon("pikachu")` to get their data, then we made a new `Pokemon` set to a `pikachu` variable.
 
 ```bash
 Node                  - main scene
   ├─ PokeDotClient    - pokeapi wrapper instance
-  └─ Pikachu          - the new Pokemon
+  └─ Pikachu          - the new Pokemon (Resource)
 ```
 
 Then we get the actual data with `pokemon.get_data()` and set its value to `pikachu.data` by making a new `Dictionary`.
@@ -180,7 +181,14 @@ Finally in this example we just accessed `Pikachu.data` and printed them on term
 ```JSON
 Request endpoint: https://pokeapi.co/api/v2/pokemon/pikachu/
 
-✓ get_pokemon() run successfully.
+Loading cache as data Resource...
+
+✓ Successfully loaded cache as data Resource from C:/Users/UbeJelly/AppData/Roaming/Godot/app_userdata/PokeDotTest/cache/https%3A%2F%2Fpokeapi.co%2Fapi%2Fv2%2Fpokemon%2Fpikachu%2F.res.
+
+Saving data Resource as cache...
+
+✓ Successfully saved data Resource as cache at C:/Users/UbeJelly/AppData/Roaming/Godot/app_userdata/PokeDotTest/cache/https%3A%2F%2Fpokeapi.co%2Fapi%2Fv2%2Fpokemon%2Fpikachu%2F.res.
+
 
 Pikachu's info:
 {
@@ -193,26 +201,6 @@ Pikachu's info:
 			"is_hidden": false,
 			"slot": 1.0
 		},
-		{
-			"ability": {
-				"name": "lightning-rod",
-				"url": "https://pokeapi.co/api/v2/ability/31/"
-			},
-			"is_hidden": true,
-			"slot": 3.0
-		}
-	],
-	"base_experience": 112,
-	"cries": {
-		"latest": "https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/25.ogg",
-		"legacy": "https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/legacy/25.ogg"
-	},
-	"forms": [
-		{
-			"name": "pikachu",
-			"url": "https://pokeapi.co/api/v2/pokemon-form/25/"
-		}
-	],
 ...
 ```
 
@@ -278,6 +266,7 @@ res:// (root)
   │   ├─ Ability.gd           - stores get_ability() received data.
   │   ├─ ...
   │   └─ VersionGroup.gd      - stores get_version_group() received data.
+  ├─ Data.gd                  - enums for query endpoints.
   ├─ PokeDotClient.gd         - is the script of the pokeapi wrapper.
   └─ PokeDotClient.tscn       - is the pokeapi wrapper that handles all http requests.
 
