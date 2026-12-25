@@ -1091,9 +1091,9 @@ func _init_directory(path := "") -> void:
 	if not DirAccess.dir_exists_absolute(path):
 		var error: Error = DirAccess.make_dir_absolute(path)
 		if not error == OK:
-			print("❌ ERROR: Making directory at %s failed. Error code: " % path, error_string(error))
+			print_rich("[color=red]❌ ERROR:[/color] Making directory at %s failed. Error code: " % path, error_string(error))
 		else:
-			print("✓ Created directory at %s successfully.")
+			print_rich("[color=green]✓ Successfully[/color] created directory at %s.")
 #endregion
 
 
